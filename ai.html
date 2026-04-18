@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Study Helper 📚</h1>
+
+    <input type="text" id="question" placeholder="Ask something..." onkeypress="handleKey(event)" />
+   <br><br>
+    <button onclick="askAI()">Ask AI</button>
+
+    <p id="answer">Answer will appear here...</p>  
+
+</div>
+<script>
+        // Enter key press handle karne ka function
+        function handleKey(event) {
+            if (event.key === "Enter") {
+                askAI();
+            }
+        }
+
+        // Button click aur Enter key dono isko chalayenge
+        function askAI() {
+            
+           let userInput = document.getElementById("question").value.toLowerCase();
+    let answerBox = document.getElementById("answer");
+   
+    // ⏳ Loading message
+  answerBox.innerText = "Thinking... 🤔";
+
+    setTimeout(() => {
+        let response = "";
+
+        if (userInput.includes("coding")) {
+            response = "Coding means giving instructions to a computer 💻";
+        }
+        else if (userInput.includes("html")) {
+            response = "HTML is used to create structure of a website 🌐";
+        }
+        else if (userInput.includes("css")) {
+            response = "CSS is used to design and style websites 🎨";
+        }
+        else if (userInput.includes("javascript")) {
+            response = "JavaScript makes websites interactive ⚡";
+        }
+        else if (userInput.includes("ai")) {
+            response = "AI means machines that can think and learn 🤖";
+        }
+        else {
+            response = "Sorry 😅 I am still learning.";
+        }
+
+        typeText(response);
+
+    }, 1000);
+}
+function typeText(text) {
+    let i = 0;
+    let answerBox = document.getElementById("answer");
+    answerBox.textContent = "";
+
+    let interval = setInterval(() => {
+        answerBox.textContent += text.charAt(i);
+        i++;
+
+        if (i >= text.length) {
+            clearInterval(interval);
+        }
+    }, 40);
+}
+</script>
+
+</body>
+</html>

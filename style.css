@@ -1,0 +1,33 @@
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #e0c3fc, #8ec5fc);
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #4a00e0;
+}
+
+h2 {
+    color: #222;
+    margin-top: 20px;
+}
+
+p {
+    color: #333;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin: 8px auto;
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+}
